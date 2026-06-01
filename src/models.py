@@ -17,6 +17,7 @@ class SourceType(str, Enum):
     TWITTER = "twitter"
     OPENBB = "openbb"
     OSSINSIGHT = "ossinsight"
+    ATTENTIONVC = "attentionvc"
 
 
 class ContentItem(BaseModel):
@@ -158,6 +159,16 @@ class TwitterConfig(BaseModel):
     reply_min_likes: int = 0
 
 
+class AttentionVCConfig(BaseModel):
+    """AttentionVC public leaderboard source configuration."""
+
+    enabled: bool = False
+    window: str = "3d"
+    category: str = "ai"
+    lang: str = "en"
+    limit: int = 20
+
+
 class OpenBBWatchlist(BaseModel):
     """A named watchlist of tickers fetched from one OpenBB provider.
 
@@ -221,6 +232,7 @@ class SourcesConfig(BaseModel):
     reddit: RedditConfig = Field(default_factory=RedditConfig)
     telegram: TelegramConfig = Field(default_factory=TelegramConfig)
     twitter: Optional[TwitterConfig] = None
+    attentionvc: AttentionVCConfig = Field(default_factory=AttentionVCConfig)
     openbb: Optional[OpenBBConfig] = None
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
 

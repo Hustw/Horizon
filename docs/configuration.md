@@ -274,6 +274,33 @@ Requires an [Apify](https://apify.com) account. Set `APIFY_TOKEN` in your `.env`
 
 The scraper uses the `altimis/scweet` actor by default. You can override it with `actor_id` if needed.
 
+### AttentionVC / AI X Viral
+
+Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard API.
+
+```json
+{
+  "sources": {
+    "attentionvc": {
+      "enabled": true,
+      "window": "3d",
+      "category": "ai",
+      "lang": "en",
+      "limit": 20
+    }
+  }
+}
+```
+
+- No Twitter API key required
+- No Apify token required
+- Best for broad AI X trend discovery
+- Not a general Twitter scraper
+- Does not support arbitrary users or full reply threads
+- Depends on AttentionVC's public API and may need updates if the upstream API changes
+
+The source is independent from `twitter`; you can enable either one, both, or neither.
+
 ### OpenBB Financial News
 
 OpenBB is useful when you want equity or macro news from providers such as yfinance, Benzinga, FMP, Intrinio, Tiingo, SEC, or Federal Reserve through one SDK.

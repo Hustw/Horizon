@@ -23,6 +23,7 @@ VALID_SOURCES = {
     "reddit",
     "telegram",
     "twitter",
+    "attentionvc",
     "openbb",
 }
 ENV_KEY_RE = re.compile(r"^[A-Z_][A-Z0-9_]*$")
@@ -212,6 +213,8 @@ def apply_source_filter(
     if "twitter" not in wanted and getattr(clone.sources, "twitter", None):
         clone.sources.twitter.enabled = False
         clone.sources.twitter.users = []
+    if "attentionvc" not in wanted and getattr(clone.sources, "attentionvc", None):
+        clone.sources.attentionvc.enabled = False
     if "openbb" not in wanted and getattr(clone.sources, "openbb", None):
         clone.sources.openbb.enabled = False
         clone.sources.openbb.watchlists = []
@@ -235,6 +238,8 @@ def get_enabled_sources(config: Any) -> list[str]:
         enabled.append("telegram")
     if getattr(getattr(config.sources, "twitter", None), "enabled", False):
         enabled.append("twitter")
+    if getattr(getattr(config.sources, "attentionvc", None), "enabled", False):
+        enabled.append("attentionvc")
     if getattr(getattr(config.sources, "openbb", None), "enabled", False):
         enabled.append("openbb")
     return enabled

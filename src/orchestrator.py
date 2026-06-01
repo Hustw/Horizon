@@ -18,6 +18,7 @@ from .scrapers.rss import RSSScraper
 from .scrapers.reddit import RedditScraper
 from .scrapers.telegram import TelegramScraper
 from .scrapers.twitter import TwitterScraper
+from .scrapers.attentionvc import AttentionVCScraper
 from .scrapers.openbb import OpenBBScraper
 from .scrapers.ossinsight import OSSInsightScraper
 from .ai.client import create_ai_client
@@ -268,6 +269,20 @@ class HorizonOrchestrator:
             if self.config.sources.twitter and self.config.sources.twitter.enabled:
                 twitter_scraper = TwitterScraper(self.config.sources.twitter, client)
                 tasks.append(self._fetch_with_progress("Twitter", twitter_scraper, since))
+
+            # AttentionVC public AI X leaderboard
+            if self.config.sources.attentionvc and self.config.sources.attentionvc.enabled:
+                attentionvc_scraper = AttentionVCScraper(
+                    self.config.sources.attentionvc,
+                    client,
+                )
+                tasks.append(
+                    self._fetch_with_progress(
+                        "AttentionVC",
+                        attentionvc_scraper,
+                        since,
+                    )
+                )
 
             # OpenBB (financial news / filings via the OpenBB Platform SDK)
             if self.config.sources.openbb and self.config.sources.openbb.enabled:
