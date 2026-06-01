@@ -7,14 +7,16 @@ from src.models import AttentionVCConfig, SourceType
 from src.scrapers.attentionvc import AttentionVCScraper
 
 
-def _config(limit: int = 20) -> AttentionVCConfig:
-    return AttentionVCConfig(
+def _config(limit: int = 20, **overrides) -> AttentionVCConfig:
+    values = dict(
         enabled=True,
         window="3d",
         category="ai",
         lang="en",
         limit=limit,
     )
+    values.update(overrides)
+    return AttentionVCConfig(**values)
 
 
 def _entry(**overrides) -> dict:
@@ -98,6 +100,39 @@ def test_attentionvc_filters_non_english_and_invalid_rows():
     assert len(items) == 1
     assert items[0].id == "attentionvc:tweet:valid"
     assert items[0].title == "Fallback title from text"
+
+
+def test_attentionvc_respects_time_window_by_default():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"data": [_entry(tweetId="old", tweetCreatedAt="2020-01-01T12:00:00Z")]},
+        )
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    scraper = AttentionVCScraper(_config(), client)
+
+    items = asyncio.run(scraper.fetch(datetime(2029, 12, 31, tzinfo=timezone.utc)))
+    asyncio.run(client.aclose())
+
+    assert items == []
+
+
+def test_attentionvc_can_ignore_global_time_window():
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200,
+            json={"data": [_entry(tweetId="old", tweetCreatedAt="2020-01-01T12:00:00Z")]},
+        )
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    scraper = AttentionVCScraper(_config(respect_time_window=False), client)
+
+    items = asyncio.run(scraper.fetch(datetime(2029, 12, 31, tzinfo=timezone.utc)))
+    asyncio.run(client.aclose())
+
+    assert len(items) == 1
+    assert items[0].id == "attentionvc:tweet:old"
 
 
 def test_attentionvc_allows_zxx_without_detected_langs():

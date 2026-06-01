@@ -90,7 +90,8 @@
       "window": "3d",
       "category": "ai",
       "lang": "en",
-      "limit": 20
+      "limit": 20,
+      "respect_time_window": true
     },
     "openbb": {
       "enabled": false,

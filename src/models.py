@@ -167,6 +167,7 @@ class AttentionVCConfig(BaseModel):
     category: str = "ai"
     lang: str = "en"
     limit: int = 20
+    respect_time_window: bool = True
 
 
 class OpenBBWatchlist(BaseModel):

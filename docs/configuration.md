@@ -286,7 +286,8 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
       "window": "3d",
       "category": "ai",
       "lang": "en",
-      "limit": 20
+      "limit": 20,
+      "respect_time_window": true
     }
   }
 }
@@ -298,8 +299,10 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
 - Not a general Twitter scraper
 - Does not support arbitrary users or full reply threads
 - Depends on AttentionVC's public API and may need updates if the upstream API changes
+- `respect_time_window` — when true, AttentionVC items obey the global `--hours` / `filtering.time_window_hours` cutoff. When false, Horizon keeps items returned by the AttentionVC `window` parameter even if they are older than the global cutoff. Defaults to true.
 
 The source is independent from `twitter`; you can enable either one, both, or neither.
+For daily briefings, you may set `window: "3d"` and `respect_time_window: false` to keep a broader AI X trend window while the rest of Horizon remains on a 24h window.
 
 ### OpenBB Financial News
 

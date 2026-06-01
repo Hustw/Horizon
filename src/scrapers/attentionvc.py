@@ -34,7 +34,7 @@ class AttentionVCScraper(BaseScraper):
             item = self._row_to_item(row)
             if item is None:
                 continue
-            if item.published_at < since:
+            if self.cfg.respect_time_window and item.published_at < since:
                 continue
             if not self._is_english(row):
                 continue
