@@ -97,6 +97,7 @@ class RSSSourceConfig(BaseModel):
     url: HttpUrl
     enabled: bool = True
     category: Optional[str] = None
+    assume_fresh_when_missing_date: bool = False
 
 
 class RedditSubredditConfig(BaseModel):
@@ -163,7 +164,7 @@ class AttentionVCConfig(BaseModel):
     """AttentionVC public leaderboard source configuration."""
 
     enabled: bool = False
-    window: str = "3d"
+    window: str = "72h"
     category: str = "ai"
     lang: str = "en"
     limit: int = 20

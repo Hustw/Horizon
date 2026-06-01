@@ -10,7 +10,7 @@ from src.scrapers.attentionvc import AttentionVCScraper
 def _config(limit: int = 20, **overrides) -> AttentionVCConfig:
     values = dict(
         enabled=True,
-        window="3d",
+        window="72h",
         category="ai",
         lang="en",
         limit=limit,
@@ -72,7 +72,7 @@ def test_attentionvc_fetch_maps_content_item():
     assert item.metadata["reply_count"] == 75
     assert item.metadata["views"] == 100000
     assert item.metadata["source_name"] == "AttentionVC"
-    assert requests[0].url.params["window"] == "3d"
+    assert requests[0].url.params["window"] == "72h"
     assert requests[0].url.params["category"] == "ai"
     assert requests[0].url.params["lang"] == "en"
 

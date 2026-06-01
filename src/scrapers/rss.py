@@ -78,10 +78,13 @@ class RSSScraper(BaseScraper):
 
             # Parse feed
             feed = feedparser.parse(response.text)
+            fetched_at = datetime.now(timezone.utc)
 
             for entry in feed.entries:
                 # Parse published date
                 published_at = self._parse_date(entry)
+                if not published_at and source.assume_fresh_when_missing_date:
+                    published_at = fetched_at
                 if not published_at or published_at < since:
                     continue
 

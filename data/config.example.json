@@ -45,7 +45,8 @@
         "name": "Simon Willison",
         "url": "https://simonwillison.net/atom/everything/",
         "enabled": true,
-        "category": "ai-tools"
+        "category": "ai-tools",
+        "assume_fresh_when_missing_date": false
       },
       {
         "name": "LWN.net (subscriber full-text)",
@@ -87,7 +88,7 @@
     },
     "attentionvc": {
       "enabled": false,
-      "window": "3d",
+      "window": "72h",
       "category": "ai",
       "lang": "en",
       "limit": 20,

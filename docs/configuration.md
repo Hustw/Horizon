@@ -184,12 +184,15 @@ All sources are configured under the top-level `sources` key in `config.json`.
         "name": "Blog Name",
         "url": "https://example.com/feed.xml",
         "enabled": true,
-        "category": "ai-ml"
+        "category": "ai-ml",
+        "assume_fresh_when_missing_date": false
       }
     ]
   }
 }
 ```
+
+- `assume_fresh_when_missing_date` — when true, Horizon keeps entries that do not provide item-level `published`, `updated`, or `created` dates by treating them as freshly fetched. Defaults to false. Use this only for sources such as GitHub Trending RSS where the feed represents a current ranking but individual entries omit dates.
 
 ### Reddit
 
@@ -283,7 +286,7 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
   "sources": {
     "attentionvc": {
       "enabled": true,
-      "window": "3d",
+      "window": "72h",
       "category": "ai",
       "lang": "en",
       "limit": 20,
@@ -302,7 +305,7 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
 - `respect_time_window` — when true, AttentionVC items obey the global `--hours` / `filtering.time_window_hours` cutoff. When false, Horizon keeps items returned by the AttentionVC `window` parameter even if they are older than the global cutoff. Defaults to true.
 
 The source is independent from `twitter`; you can enable either one, both, or neither.
-For daily briefings, you may set `window: "3d"` and `respect_time_window: false` to keep a broader AI X trend window while the rest of Horizon remains on a 24h window.
+For daily briefings, you may set `window: "72h"` and `respect_time_window: false` to keep a broader AI X trend window while the rest of Horizon remains on a 24h window. The AttentionVC API currently returns data for `24h`, `48h`, `72h`, and `7d`; `3d` may return an empty leaderboard.
 
 ### OpenBB Financial News
 
