@@ -1,7 +1,8 @@
 """AttentionVC public leaderboard scraper for viral AI X posts."""
 
 import logging
-from datetime import datetime, timezone
+import re
+from datetime import datetime, timedelta, timezone
 from typing import List, Optional
 
 from dateutil.parser import isoparse
@@ -30,9 +31,12 @@ class AttentionVCScraper(BaseScraper):
 
         rows = await self._fetch_rows()
         items: List[ContentItem] = []
+        source_cutoff = self._window_cutoff()
         for row in rows:
             item = self._row_to_item(row)
             if item is None:
+                continue
+            if source_cutoff and item.published_at < source_cutoff:
                 continue
             if self.cfg.respect_time_window and item.published_at < since:
                 continue
@@ -172,6 +176,16 @@ class AttentionVCScraper(BaseScraper):
         if dt.tzinfo is None:
             return dt.replace(tzinfo=timezone.utc)
         return dt.astimezone(timezone.utc)
+
+    def _window_cutoff(self) -> Optional[datetime]:
+        """Best-effort local cutoff for stale AttentionVC cache rows."""
+        match = re.fullmatch(r"(\d+)([hd])", self.cfg.window.strip().lower())
+        if not match:
+            return None
+        amount = int(match.group(1))
+        unit = match.group(2)
+        delta = timedelta(hours=amount) if unit == "h" else timedelta(days=amount)
+        return datetime.now(timezone.utc) - delta
 
     @staticmethod
     def _int(value) -> int:

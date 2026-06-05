@@ -88,7 +88,7 @@
     },
     "attentionvc": {
       "enabled": false,
-      "window": "72h",
+      "window": "3d",
       "category": "ai",
       "lang": "en",
       "limit": 20,

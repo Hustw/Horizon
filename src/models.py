@@ -164,7 +164,7 @@ class AttentionVCConfig(BaseModel):
     """AttentionVC public leaderboard source configuration."""
 
     enabled: bool = False
-    window: str = "72h"
+    window: str = "3d"
     category: str = "ai"
     lang: str = "en"
     limit: int = 20

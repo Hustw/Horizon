@@ -286,7 +286,7 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
   "sources": {
     "attentionvc": {
       "enabled": true,
-      "window": "72h",
+      "window": "3d",
       "category": "ai",
       "lang": "en",
       "limit": 20,
@@ -305,7 +305,7 @@ Fetches viral AI-related X/Twitter posts from AttentionVC's public leaderboard A
 - `respect_time_window` — when true, AttentionVC items obey the global `--hours` / `filtering.time_window_hours` cutoff. When false, Horizon keeps items returned by the AttentionVC `window` parameter even if they are older than the global cutoff. Defaults to true.
 
 The source is independent from `twitter`; you can enable either one, both, or neither.
-For daily briefings, you may set `window: "72h"` and `respect_time_window: false` to keep a broader AI X trend window while the rest of Horizon remains on a 24h window. The AttentionVC API currently returns data for `24h`, `48h`, `72h`, and `7d`; `3d` may return an empty leaderboard.
+For daily briefings, you may set `window: "3d"` and `respect_time_window: false` to keep a broader AI X trend window while the rest of Horizon remains on a 24h window. Horizon also applies a local cutoff from `window` because some AttentionVC leaderboard responses can contain stale cache rows outside the requested range.
 
 ### OpenBB Financial News
 
